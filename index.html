@@ -1970,7 +1970,172 @@ input, textarea {
     }
     .quote::before { border-radius: 12px; }
 }
+/* =========================
+   PHÓNG TO ẢNH ĐÀO TRỌNG HẢI BAY QUANH MÀN HÌNH
+========================= */
 
+.floating-face {
+    position: fixed !important;
+    display: block !important;
+    width: 160px !important;
+    height: 210px !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    z-index: 90 !important;
+    pointer-events: none !important;
+    transition: none !important;
+    animation: none !important;
+    will-change: left, top, transform;
+    filter:
+        drop-shadow(0 0 12px rgba(255, 232, 184, .9))
+        drop-shadow(0 0 28px rgba(218, 174, 96, .6)) !important;
+}
+
+/* Khi ảnh không tải được */
+.floating-face.image-missing {
+    display: block !important;
+    width: 160px !important;
+    height: 210px !important;
+    max-width: none !important;
+    max-height: none !important;
+    padding: 10px;
+    color: #fff0c5;
+    font: 12px Georgia, serif;
+    text-align: center;
+    object-fit: contain !important;
+    background: rgba(35, 25, 15, .82);
+    border: 1px dashed rgba(255, 224, 163, .8);
+    border-radius: 12px;
+    box-shadow: 0 0 22px rgba(218, 174, 96, .5);
+}
+
+/* Kích thước trên điện thoại */
+@media (max-width: 600px) {
+    .floating-face {
+        width: 120px !important;
+        height: 160px !important;
+        max-width: none !important;
+        max-height: none !important;
+    }
+
+    .floating-face.image-missing {
+        width: 120px !important;
+        height: 160px !important;
+        max-width: none !important;
+        max-height: none !important;
+    }
+}
+    /* ===== TỜ NOTE GHIM LỜI CHÚC ===== */
+
+.invitation-box {
+    position: relative !important;
+    max-width: 520px !important;
+    margin: 75px auto 65px !important;
+    padding: 55px 32px 35px !important;
+    border: none !important;
+    border-radius: 3px !important;
+    background:
+        linear-gradient(135deg, rgba(255,255,255,.35), transparent 35%),
+        linear-gradient(145deg, #fff3cf, #f5dfad 75%, #e9d19a) !important;
+    box-shadow:
+        0 18px 35px rgba(0,0,0,.35),
+        0 5px 12px rgba(0,0,0,.2),
+        inset 0 0 25px rgba(155,112,48,.08) !important;
+    transform: rotate(-1deg);
+    color: #59452b !important;
+}
+
+/* Chiếc đinh ghim */
+.invitation-box::after {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffaaaa, #c52c36 65%, #74151e);
+    box-shadow:
+        0 3px 5px rgba(0,0,0,.35),
+        0 0 0 3px rgba(255,255,255,.35);
+    z-index: 5;
+}
+
+/* Tiêu đề trên giấy */
+.invitation-box h2 {
+    color: #76512c !important;
+    font-family: Georgia, serif !important;
+    font-size: 23px !important;
+    line-height: 1.5 !important;
+    text-align: center;
+}
+
+/* Nội dung lời mời */
+.invitation-box p {
+    color: #705b3d !important;
+    font-family: Georgia, serif !important;
+    font-size: 14px !important;
+    line-height: 1.9 !important;
+}
+
+/* Tiêu đề xác nhận */
+.invitation-box h3 {
+    color: #9a6835 !important;
+    text-align: center;
+    font-size: 15px !important;
+}
+
+/* Nhãn nhập thông tin */
+.invitation-box label {
+    color: #806039 !important;
+    font-weight: bold;
+}
+
+/* Ô nhập tên và lời chúc */
+.invitation-box input,
+.invitation-box textarea {
+    background: rgba(255,255,255,.48) !important;
+    color: #59452b !important;
+    border: 1px solid rgba(142,105,56,.35) !important;
+    border-radius: 4px !important;
+    font-family: Georgia, serif !important;
+    box-shadow: inset 0 1px 4px rgba(0,0,0,.04);
+}
+
+.invitation-box input::placeholder,
+.invitation-box textarea::placeholder {
+    color: #a38a67 !important;
+}
+
+/* Nút gửi */
+.invitation-box .submit {
+    background: linear-gradient(135deg, #9b7040, #c49a60) !important;
+    color: #fff8e9 !important;
+    border: 1px solid #8c683e !important;
+    border-radius: 4px !important;
+    box-shadow: 0 4px 8px rgba(80,50,20,.2);
+}
+
+/* Hiệu ứng khi rê chuột */
+.invitation-box:hover {
+    transform: rotate(0deg) translateY(-3px);
+    transition: .3s ease;
+}
+
+/* Điện thoại */
+@media (max-width: 600px) {
+    .invitation-box {
+        width: calc(100% - 35px) !important;
+        padding: 48px 22px 28px !important;
+        margin: 65px auto 50px !important;
+    }
+
+    .invitation-box h2 {
+        font-size: 20px !important;
+    }
+}
 </style>
 </head>
 
@@ -2046,11 +2211,11 @@ input, textarea {
     <div class="doctor-ring"></div>
 
     <div class="doctor-title">
-        DR. ĐÀO TRỌNG HẢI
+        ĐÀO TRỌNG HẢI
     </div>
 
     <div class="doctor-subtitle">
-        FUTURE DOCTOR ✦
+        FUTURE POLICE  ✦
     </div>
 
 </div>
@@ -2080,13 +2245,11 @@ input, textarea {
     </div>
 
     <div class="quote">
-        "Thanh xuân có thể qua đi, nhưng những khoảnh khắc
-        bên nhau sẽ còn mãi."
+        "Tuổi học trò sẽ khép lại,nhưng tình bạn và kỉ niệm nơi đây sẽ ở lại mãi mãi "
 
         <br>
 
-        Hãy cùng nhau lưu giữ những ký ức đẹp nhất
-        của những năm tháng học trò.
+        Hãy đến và cùng nhau viết tiếp trang cuối rực rỡ của thanh xuân nhé!
     </div>
 
     <div class="line">✦</div>
